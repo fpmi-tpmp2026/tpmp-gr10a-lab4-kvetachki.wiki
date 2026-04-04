@@ -13,6 +13,14 @@ The documentation is divided into two main parts:
 
 ---
 
+## Source Code Repository
+
+The implementation of the console application is stored in the second repository:
+
+[kvetachki-code](https://github.com/tatttti/kvetachki-code.git)
+
+---
+
 ## Individual Assignment
 
 ### Tanya Golovkova  
