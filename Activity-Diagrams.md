@@ -1,18 +1,7 @@
-<img width="880" height="702" alt="use-case-l4 drawio" src="https://github.com/user-attachments/assets/7b699ad5-3168-4e6f-862d-d88c4720fcd9" />
+## Login Activity Diagram
 
-## Use Case: Дадаць пацыента з дапамогай транзакцыі
-### Актор: медпрацаўнік
+<img width="922" height="702" alt="act-fin1 drawio" src="https://github.com/user-attachments/assets/08285d49-810f-46ad-adda-9467a6c4c2e3" />
 
-Асноўны сцэнар:
-1. Карыстальнік адкрывае сістэму ўліку пацыентаў.
-2. Абірае функцыю “2. Insert data (transaction) ”.
-3. Сістэма пачынае транзакцыю ў базе дадзеных (BEGIN TRANSACTION).
-4. Сістэма атрымлівае даныя пацыента (падстаўленыя аўтаматычна) і падрыхтоўвае іх для ўстаўкі.
-5. Сістэма фармуе SQL-запыт INSERT і выконвае яго.
-6. Калі ўстаўка паспяховая → COMMIT.
-7. Калі ўзнікла памылка → ROLLBACK і паведамленне карыстальніку.
-8. Сістэма пацвярджае карыстальніку, што пацыент дададзены.
+## Manage patient Activity Diagram
 
-Альтэрнатыўныя сцэнары:
-- Некаторыя палі не запоўнены або памылка ў базе → транзакцыя адкочваецца, карыстальнік атрымлівае паведамленне пра памылку.
-- Дадаць фотаздымак пацыента → сістэма ўключае ў транзакцыю.
+<img width="1002" height="702" alt="activ2 drawio" src="https://github.com/user-attachments/assets/0ea0384d-4490-4d4c-a6e7-ba442b67fdcf" />
