@@ -1,4 +1,4 @@
-<img width="880" height="702" alt="use-case-l4 drawio" src="https://github.com/user-attachments/assets/7b699ad5-3168-4e6f-862d-d88c4720fcd9" />
+<img width="894" height="702" alt="use-case-l4 drawio(1)" src="https://github.com/user-attachments/assets/c02c0689-0c12-4de4-8bdf-81778c160774" />
 
 ## Use Case: Add a patient using a transaction
 ### Actor: Healthcare professional
