@@ -1,6 +1,6 @@
 ## Class Authorisation Diagram
 
-<img width="681" height="352" alt="ck1 drawio" src="https://github.com/user-attachments/assets/1993b9cf-750e-4252-a286-60f8205ddb6c" />
+<img width="681" height="352" alt="cl1fin drawio" src="https://github.com/user-attachments/assets/7e4826e8-36c4-412d-acdc-72eecc20dbe1" />
 
 ## Class Patient Diagram
 
