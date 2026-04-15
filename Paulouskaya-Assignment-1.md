@@ -5,11 +5,11 @@ Group: 10a
 This section contains the UML diagrams for the individual assignment based on Task 2 from Laboratory Work №3.
 
 ## Contents
-- [Use Case Diagram](./Use-Case-Diagram-Paulouskaya)
-- [Activity Diagrams](./Activity-Diagrams-Paulouskaya)
-- [Class Diagrams](./Class-Diagrams-Paulouskaya)
-- [Sequence Diagrams](./Sequence-Diagrams-Paulouskaya)
-- [Component Diagram](./Component-Diagram-Paulouskaya)
+- [Use Case Diagram Paulouskaya](./Use-Case-Diagram-Paulouskaya)
+- [Activity Diagrams Paulouskaya](./Activity-Diagrams-Paulouskaya)
+- [Class Diagrams Paulouskaya](./Class-Diagrams-Paulouskaya)
+- [Sequence Diagrams Paulouskaya](./Sequence-Diagrams-Paulouskaya)
+- [Component Diagram Paulouskaya](./Component-Diagram-Paulouskaya)
 
 ---
 
