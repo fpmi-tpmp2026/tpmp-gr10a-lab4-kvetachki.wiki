@@ -207,6 +207,56 @@ The **Manager** performs administrative and analytical actions.
 
 ---
 
+# Class Diagram
+
+The class diagram below describes the architecture of the C‑based console application for Variant 8 **“Flower Greenhouse”**.  
+Since the project is written in C, UML classes represent **modules (.h/.c files)** and **data structures (struct)** rather than OOP classes.
+
+<img src="https://github.com/user-attachments/assets/12271e05-5d49-4c83-9c6c-bf32d544a26c">
+
+## Overview
+
+The diagram includes three groups of modules:
+
+### 1. Data Structures (Entities)
+These correspond to database tables and define the core domain data:
+- **Flower** – name, variety, unit price  
+- **Composition** – composition name  
+- **CompositionItem** – flower + quantity inside a composition  
+- **Customer** – customer information  
+- **Order** – dates, composition, customer, urgency, total price  
+- **OrderSummary** – final calculated price of an order  
+
+### 2. Logic Modules (Services)
+These modules implement business rules:
+- **PricePolicy** – checks the 10% price‑increase restriction  
+- **OrderService** – creates/updates orders, calculates cost, applies urgency surcharge  
+- **Report** – generates all required analytical reports  
+- **Db** – low‑level insert/update/delete/select operations  
+
+### 3. UI Modules
+Console interface modules:
+- **UiOrder** – order management  
+- **UiCustomer** – customer order view  
+- **UiManager** – reporting menu  
+
+## Relationships
+
+- **Composition *— CompositionItem**: composition contains items  
+- **Order → Composition / Customer**: order references composition and customer  
+- **Order — OrderSummary**: optional summary record  
+- **Service modules ..> Db**: dependencies correspond to `#include` in C  
+
+## Constraints
+
+- Urgency surcharge: **+25% (1 day)**, **+15% (2 days)**  
+- Flower price cannot be increased if any composition becomes **>10% more expensive**
+
+This diagram reflects the full structure of the project and the relationships between its modules.
+
+
+---
+
 # Activity Diagram – Оформить заказ (UC 2.0)
 
 ## Обзор диаграммы
