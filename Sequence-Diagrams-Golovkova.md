@@ -1,70 +1,129 @@
-# Sequence Diagrams
+# Диаграммы последовательности (Sequence Diagrams)
 
-Sequence diagrams describe how system components interact over time to complete a specific use case.  
-They extend use‑case diagrams by showing the exact order of messages exchanged between actors and system elements.  
-In this project, two sequence diagrams are required:
+Диаграммы последовательности показывают, **как компоненты системы взаимодействуют во времени**, передавая сообщения друг другу для выполнения конкретного сценария.  
+Они дополняют диаграммы вариантов использования, уточняя порядок вызовов, условия ветвления и роли участников.
 
-1. **User Authentication — “Login to the System”**  
-2. **CRUD Operations for the Main Entity — “Product”**
+В проекте представлены две диаграммы последовательности:
 
-Both diagrams are programming‑language‑neutral and illustrate the dynamic behavior of the system.
+1. Вход пользователя в систему  
+2. CRUD‑операции с сущностью «Товар»
 
 ---
 
-## 1. Sequence Diagram — User Login
+# 1. Диаграмма последовательности — Вход пользователя в систему
 
-### Description
-This sequence diagram models the authentication process.  
-It shows how the **User**, **AuthService**, and **Database** interact to validate login credentials.
+## Назначение
+Диаграмма моделирует процесс аутентификации.  
+Она показывает взаимодействие между:
 
-The diagram includes:
-- input format validation,
-- user existence check,
-- password verification,
-- error handling for each failure case,
-- successful login flow.
+- **Пользователем**  
+- **AuthService** (сервис аутентификации)  
+- **Database** (хранилище данных)
 
-### Diagram
+Диаграмма отражает:
+
+- проверку формата введённых данных;  
+- поиск пользователя в базе;  
+- проверку пароля;  
+- обработку ошибок на каждом этапе;  
+- успешный сценарий входа.
+
+## Логика работы (пошагово)
+
+1. **Пользователь** передаёт логин и пароль в **AuthService**.  
+2. **AuthService** выполняет `checkFormat()`:
+   - если формат неверный → возвращает пользователю `formatError()`.  
+3. При корректном формате сервис вызывает `findUser(login)` в **Database**:
+   - если пользователь не найден → `userNotFound()`.  
+4. Если пользователь существует, сервис вызывает `verifyPassword(login, password)`:
+   - если пароль неверный → `passwordError()`.  
+5. При успешной проверке сервис возвращает пользователю `loginSuccess()`.
+
+## Диаграмма
 <img width="513" height="575" alt="Снимок экрана 2026-04-16 в 14 55 26" src="https://github.com/user-attachments/assets/c538111e-7391-4f6c-9ed9-9adf909bf8c9" />
 
+
 ---
 
-## 2. Sequence Diagram — CRUD Operations for Products
+# 2. Диаграмма последовательности — CRUD‑операции с товарами
 
-### Description
-This sequence diagram models the interaction between the **Manager**, **ProductService**, **ProductRepository**, and the **Database** when performing CRUD operations on products.
+## Назначение
+Диаграмма описывает взаимодействие между:
 
-The diagram covers four branches:
-- **Create** — inserting a new product into the database  
-- **Read** — retrieving all products  
-- **Update** — modifying an existing product  
-- **Delete** — removing a product  
+- **Менеджером**  
+- **ProductService**  
+- **ProductRepository**  
+- **Database**
 
-Each branch shows the exact sequence of service and repository calls.
+при выполнении операций:
 
-### Diagram
+- Create  
+- Read  
+- Update  
+- Delete  
+
+Каждая ветвь (`alt`) показывает отдельный сценарий.
+
+## Логика работы (пошагово)
+
+### 1. Менеджер выбирает действие  
+Менеджер вызывает `selectCRUD(action)` в **ProductService**.
+
+---
+
+### Ветвь [Create]
+1. ProductService вызывает `createProduct(data)` в ProductRepository.  
+2. ProductRepository выполняет `insert(data)` в Database.  
+3. Database выполняет SQL‑команду `INSERT product`.  
+4. ProductService возвращает менеджеру `createSuccess()`.
+
+---
+
+### Ветвь [Read]
+1. ProductService вызывает `getProducts()`.  
+2. ProductRepository вызывает `selectAll()` в Database.  
+3. Database выполняет `SELECT * FROM products`.  
+4. ProductService возвращает менеджеру `returnProducts()`.
+
+---
+
+### Ветвь [Update]
+1. ProductService вызывает `updateProduct(id, data)`.  
+2. ProductRepository вызывает `update(id, data)` в Database.  
+3. Database выполняет `UPDATE product`.  
+4. ProductService возвращает менеджеру `updateSuccess()`.
+
+---
+
+### Ветвь [Delete]
+1. ProductService вызывает `deleteProduct(id)`.  
+2. ProductRepository вызывает `delete(id)` в Database.  
+3. Database выполняет `DELETE product`.  
+4. ProductService возвращает менеджеру `deleteSuccess()`.
+
+## Диаграмма
+
+
 <img width="500" height="656" alt="Снимок экрана 2026-04-16 в 14 55 52" src="https://github.com/user-attachments/assets/a0ea1a14-0bee-4e04-adee-a2675263f167" />
 
+---
+
+# Пояснения к обозначениям UML
+
+- **Акторы** (User, Manager) — инициируют взаимодействие.  
+- **Сервисы** (AuthService, ProductService) — содержат бизнес‑логику.  
+- **Репозитории** — выполняют SQL‑операции.  
+- **Database** — физическое хранилище данных.  
+- **Сообщения** — вызовы функций, соответствующие методам из диаграммы классов.  
+- **alt‑фрагменты** — альтернативные сценарии (ошибки, разные CRUD‑ветви).  
+- **return‑сообщения** — ответы сервиса или репозитория.
 
 ---
 
-## Notes on Interpretation
+# Связь с другими UML‑диаграммами
 
-- **Actors** initiate the interaction (User, Manager).  
-- **Services** contain business logic (AuthService, ProductService).  
-- **Repositories** communicate directly with the database.  
-- **Messages** represent method calls defined in the class diagram.  
-- **alt** fragments indicate alternative paths (errors, branching logic).  
-- The diagrams follow UML 2.5 notation.
-
----
-
-## Relationship to Other UML Diagrams
-
-- **Use‑Case Diagrams** define *what* the system must do.  
-- **Sequence Diagrams** show *how* each use case is executed step‑by‑step.  
-- **Class Diagrams** define *which components* participate in these interactions.  
-
-Together, they provide a complete view of the system’s behavior and structure.
+- **Диаграмма вариантов использования** определяет *что* делает система.  
+- **Диаграмма последовательности** показывает *как* выполняется каждый сценарий.  
+- **Диаграмма классов** определяет *какие компоненты* участвуют во взаимодействии.  
 
 
