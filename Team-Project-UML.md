@@ -254,6 +254,47 @@ Console interface modules:
 
 This diagram reflects the full structure of the project and the relationships between its modules.
 
+---
+
+# Deployment Diagram — Description
+<img alt="Диаграмма размещения 2 drawio" src="https://github.com/user-attachments/assets/8ec7b9fd-c49f-43f2-9eb7-6a41d07151ac">
+
+
+The deployment diagram shows the physical allocation of the **Flower Greenhouse** system components across three devices: the user machine, the application server, and the database server. 
+It reflects how executable files, source code, and SQL scripts are deployed and how the nodes communicate.
+
+### UserPC (device)
+- **Execution environment:** Console  
+- **Artifact:** `greenhouse_app.exe`  
+- The user runs the console application, which sends commands to the application server.
+
+### AppServer (device)
+- **Execution environment:** AppRuntime  
+- **Artifacts:**  
+  - `src/*.c` — source files  
+  - `includes/*.h` — header files  
+  - `build/*.o` — object files  
+  - `Makefile` — build script  
+- The server executes business logic: order processing, pricing rules, and reporting.
+
+### DBServer (device)
+- **Execution environment:** SQL Engine  
+- **Artifacts:**  
+  - `tables.sql` — database schema  
+  - `functions.sql` — stored functions for validation, price checks, and order calculations  
+
+### Communication
+- **UserPC → AppServer:** `stdin/stdout`  
+  The console application communicates with the server through standard input/output.
+
+- **AppServer → DBServer:** `SQL`  
+  The application server sends SQL queries to the database.
+
+### Deployment Relations
+- Console **deploys** → `greenhouse_app.exe`  
+- AppRuntime **deploys** → source files, headers, object files, Makefile  
+- SQL Engine **deploys** → SQL scripts
+
 
 ---
 
