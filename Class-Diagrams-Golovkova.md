@@ -1,22 +1,42 @@
-# Class Diagram 
+# Диаграмма классов (Class Diagram)
 
-## Overview
-This Class Diagram represents the architecture of the **Products and Shops Management System** implemented in **C** with **SQLite**.  
-The system follows a three‑layer architecture:
+Диаграмма классов отражает архитектуру системы **«Управление товарами и магазинами»**, реализованной на языке **C** с использованием **SQLite**.  
+Система построена по принципам трёхслойной архитектуры:
 
-- **Entity Layer** — C structs mapped to SQLite tables  
-- **Repository Layer** — SQL data access  
-- **Service Layer** — business logic  
+- **Слой сущностей (Entity Layer)** — структуры C, соответствующие таблицам SQLite  
+- **Слой репозиториев (Repository Layer)** — доступ к данным и SQL‑операции  
+- **Слой сервисов (Service Layer)** — бизнес‑логика и аналитические функции  
+
+Диаграмма показывает структуру данных, связи между сущностями, а также взаимодействие между слоями приложения.
 
 ---
 
-## Entities (C Structs)
+# Слой сущностей (Entity Layer)
 
-### Product (struct)
+## Структура Product
 
-Represents a row in the SQLite table `products`.
+Структура `Product` представляет строку таблицы `products` в SQLite.
 
-**SQLite schema:**
+### Поля структуры:
+- int id  
+- char name[100]  
+- int quantity  
+- double price_netto  
+- double price_brutto  
+- char manufacture_date[11]  
+- char manufacturer[100]  
+- char phone[30]  
+- char postcode[20]  
+- char country[50]  
+- char region[50]  
+- char district[50]  
+- char city[50]  
+- char street[50]  
+- char house[10]  
+- char office[10]  
+- int shopId  
+
+### Соответствующая схема SQLite:
 ```
 id INTEGER PRIMARY KEY,
 name TEXT NOT NULL,
@@ -37,47 +57,35 @@ office TEXT,
 shopId INTEGER
 ```
 
-**UML fields:**
-- int id  
-- char name[100]  
-- int quantity  
-- double price_netto  
-- double price_brutto  
-- char manufacture_date[11]  
-- char manufacturer[100]  
-- char phone[30]  
-- char postcode[20]  
-- char country[50]  
-- char region[50]  
-- char district[50]  
-- char city[50]  
-- char street[50]  
-- char house[10]  
-- char office[10]  
-- int shopId  
-
-> Struct corresponds exactly to SQLite table.
+> Структура полностью соответствует таблице в базе данных.
 
 ---
 
-### Shop (struct)
+## Структура Shop
 
-Represents a row in the SQLite table `shops`.
+Структура `Shop` представляет строку таблицы `shops`.
 
-**Fields:**
+### Поля структуры:
 - int id  
 - char shopName[100]  
 - char shopCity[50]  
 
-> One shop may contain many products.
+> Один магазин может содержать множество товаров (отношение 1 → N).
 
 ---
 
-## Repository Layer (Data Access)
+# Слой репозиториев (Repository Layer)
 
-### ProductRepository (module)
+Репозитории инкапсулируют SQL‑операции и обеспечивают доступ к данным.  
+Каждый репозиторий работает со своей сущностью и возвращает массив структур.
 
-Functions:
+---
+
+## ProductRepository
+
+Отвечает за операции с таблицей `products`.
+
+### Основные функции:
 - insert(Product* p)  
 - update(int id, Product* data)  
 - delete(int id)  
@@ -86,35 +94,39 @@ Functions:
 - selectNetPriceAbove(double value, int* count)  
 - selectManufacturedIn(int year, int* count)  
 
-Returns → Product*
+### Возвращаемые данные:
+- массив структур `Product*`
 
 ---
 
-### ShopRepository (module)
+## ShopRepository
 
-Functions:
+Отвечает за операции с таблицей `shops`.
+
+### Основные функции:
 - insert(Shop* s)  
 - update(int id, Shop* data)  
 - delete(int id)  
 - selectAll(int* count)  
 - selectByCity(const char* city, int* count)  
 
-Returns → Shop*
+### Возвращаемые данные:
+- массив структур `Shop*`
 
 ---
 
-## Service Layer (Business Logic)
+# Слой сервисов (Service Layer)
 
-### ProductService (module)
+Сервисы реализуют бизнес‑логику и используют репозитории для доступа к данным.  
+Они объединяют данные, выполняют проверки и аналитические операции.
 
-Implements analytical queries:
-- price > 10 BYN  
-- MIN/MAX  
-- COUNT by year  
-- SUM by year  
-- INNER JOIN with shops  
+---
 
-Functions:
+## ProductService
+
+Реализует расширенные операции над товарами, включая аналитику и объединение данных.
+
+### Основные функции:
 - addProduct(Product* p)  
 - updateProduct(int id, Product* data)  
 - deleteProduct(int id)  
@@ -126,11 +138,20 @@ Functions:
 - getMaxPrice()  
 - getProductsWithShops(const char* shopName, int* count)  
 
+### Поддерживаемые аналитические запросы:
+- товары с ценой > 10 BYN  
+- минимальная и максимальная цена  
+- количество товаров по году  
+- суммарная стоимость товаров по году  
+- INNER JOIN с таблицей магазинов  
+
 ---
 
-### ShopService (module)
+## ShopService
 
-Functions:
+Реализует операции над магазинами.
+
+### Основные функции:
 - addShop(Shop* s)  
 - updateShop(int id, Shop* data)  
 - deleteShop(int id)  
@@ -138,16 +159,38 @@ Functions:
 
 ---
 
-## Relationships
+# Отношения между компонентами
 
-- Product 0..* → 1 Shop  
-- ProductService → ProductRepository  
-- ProductService → ShopRepository  
-- ShopService → ShopRepository  
-- Repositories → Entities  
+- **Product 0..* → 1 Shop**  
+  Один магазин может содержать множество товаров.
+
+- **ProductService → ProductRepository**  
+  Сервис использует репозиторий для операций с товарами.
+
+- **ProductService → ShopRepository**  
+  Используется для JOIN‑запросов и получения данных о магазинах.
+
+- **ShopService → ShopRepository**  
+  Сервис магазинов работает только со своим репозиторием.
+
+- **Репозитории → Сущности**  
+  Репозитории создают и возвращают структуры `Product` и `Shop`.
 
 ---
 
-## Diagram
-<img width="951" height="1132" alt="Диаграмма классов  drawio" src="https://github.com/user-attachments/assets/f205926d-84d6-44a5-a9ce-d6f559c08828" />
+# Диаграмма классов
 
+<img width="951" height="1132" alt="579037627-f205926d-84d6-44a5-a9ce-d6f559c08828" src="https://github.com/user-attachments/assets/6024923d-9bfd-43ce-94c0-05f4d26cba93" />
+
+
+---
+
+# Итог
+
+Диаграмма классов демонстрирует:
+
+- структуру данных (сущности Product и Shop);  
+- архитектуру модулей (репозитории и сервисы);  
+- связи между слоями;  
+- реализацию CRUD‑операций и аналитических функций;  
+- соответствие структур данным SQLite.
