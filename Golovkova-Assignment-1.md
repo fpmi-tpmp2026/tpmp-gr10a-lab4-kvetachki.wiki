@@ -1,45 +1,46 @@
-# Assignment 1 — UML Specification  
-Author: Tanya Golovkova  
-Group: 10a
+# Assignment 1 — UML Спецификация  
+Автор: Таня Головкова  
+Группа: 10a
 
-This section contains the UML diagrams for the individual assignment based on Task 2 from Laboratory Work №3.
+Этот раздел содержит UML‑диаграммы для индивидуального задания, основанного на Задании 2 из Лабораторной работы №3.
 
-## Contents
-- [Use Case Diagram](./Use-Case-Diagram-Golovkova)
-- [Activity Diagrams](./Activity-Diagrams-Golovkova)
-- [Class Diagrams](./Class-Diagrams-Golovkova)
-- [Sequence Diagrams](./Sequence-Diagrams-Golovkova)
-- [Component Diagram](./Component-Diagram-Golovkova)
+## Содержание
+- [Диаграмма вариантов использования](./Use-Case-Diagram-Golovkova)
+- [Диаграммы активности](./Activity-Diagrams-Golovkova)
+- [Диаграммы классов](./Class-Diagrams-Golovkova)
+- [Диаграммы последовательности](./Sequence-Diagrams-Golovkova)
+- [Компонентная диаграмма](./Component-Diagram-Golovkova)
 
 ---
 
-# Task Description (from Laboratory Work №3, Task 2)
+# Описание задания (Лабораторная работа №3, Задание 2)
 
-## Exercise 2.3  
-The domain object for this assignment is **Product**, which includes the following attributes:
+## Упражнение 2.3  
+Доменным объектом для этого задания является **Product**, который включает следующие атрибуты:
 
 - id  
 - name  
 - quantity  
 - net price  
 - gross price  
-- manufacturing date (year, month, day)  
+- manufacturing date (год, месяц, день)  
 - manufacturer name  
 - manufacturer phone number  
 - manufacturer address (postcode, country, region, district, city, street, house, office)
 
-At least 10 products from different manufacturers and categories must be added.
+Необходимо добавить **не менее 10 товаров** от разных производителей и категорий.
 
 ---
 
-## Exercise 2.4  
-The following SQL queries must be implemented:
+## Упражнение 2.4  
+Требуется реализовать следующие SQL‑запросы:
 
-- Select all products with net price greater than 10 BYN.  
-- Add additional columns using `ALTER`, including `shop_id` (integer).  
-- Create table `shops` (id, shop_name, shop_city) and insert shop data.  
-- Display all products in the format: product id, name, price.  
-- Count products with price ≥ 5 BYN.  
-- Calculate the total value of products manufactured in 2022.  
-- Find maximum and minimum net price.  
-- Use `INNER JOIN` to display full information about products and shops for the “Santa” chain.
+- Выбрать все товары с net price больше 10 BYN.  
+- Добавить дополнительные столбцы с помощью `ALTER`, включая `shop_id` (integer).  
+- Создать таблицу `shops` (id, shop_name, shop_city) и заполнить её данными.  
+- Вывести все товары в формате: product id, name, price.  
+- Подсчитать количество товаров с ценой ≥ 5 BYN.  
+- Вычислить общую стоимость товаров, произведённых в 2022 году.  
+- Найти максимальную и минимальную net price.  
+- Использовать `INNER JOIN`, чтобы вывести полную информацию о товарах и магазинах для сети “Santa”.
+
