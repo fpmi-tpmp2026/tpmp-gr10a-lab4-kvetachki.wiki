@@ -1,108 +1,114 @@
-# Component Diagram
+# Компонентная диаграмма системы Product&Shop
 
-The component diagram provides a high‑level view of the system’s physical structure.  
-It shows how the project is organized into source code modules, services, repositories, data models, external libraries, and database files.  
-This diagram complements the class and sequence diagrams by illustrating how the implementation is physically structured and how components depend on each other.
+Компонентная диаграмма отражает архитектуру системы Product&Shop на уровне UML 2.5.  
+Она показывает состав компонентов, их взаимодействие через интерфейсы, использование портов и зависимости от внешних библиотек и файлов баз данных.  
+Диаграмма служит для анализа, проектирования и защиты лабораторной работы.
+
+---
+<img width="711" height="512" alt="Диаграмма без названия drawio" src="https://github.com/user-attachments/assets/66444529-50c4-48c1-9fe6-768ebc969568" />
+
+## Назначение документа
+
+Документ фиксирует:
+
+- основные компоненты системы;
+- связи между ними через интерфейсы;
+- делегирование интерфейсов через порты;
+- зависимости от SQLite и файлов баз данных.
+
+Диаграмма демонстрирует высокоуровневую структуру приложения и принципы модульности.
 
 ---
 
-## Purpose of the Component Diagram
+## Общая структура системы
 
-The component diagram describes:
+Система представлена как единый компонент верхнего уровня:
 
-- Source code files (`.c`, `.h`)
-- Service components (business logic)
-- Repository components (database access)
-- Data models (structs corresponding to SQLite tables)
-- External libraries (SQLite3)
-- Physical database files (`product.db`, `shop.db`)
-- Build artifacts (object files, executable)
-- Documentation (Wiki, UML diagrams, lab report)
+```
+<<component>> Product&Shop
+```
 
-It helps understand how the system is built, how modules interact, and how data flows through the architecture.
+Внутренние компоненты:
 
----
+- «application» Application (main.c)
+- «component» ProductService
+- «component» ShopService
+- «component» ProductRepository
+- «component» ShopRepository
 
-## Main Components
+Внешние компоненты:
 
-### 1. Application Layer
-- **Application (main.c)**  
-  Entry point of the program.  
-  Invokes ProductService and ShopService to perform operations.
+- «library» SQLite Library
+- «database» product.db
+- «database» shop.db
 
-### 2. Service Layer
-- **ProductService (product_service.c)**  
-  Implements business logic for product operations.  
-  Uses ProductRepository and ShopService for joined queries.
+Архитектура соответствует трёхслойной модели:
 
-- **ShopService (shop_service.c)**  
-  Implements business logic for shop operations.  
-  Uses ShopRepository.
-
-### 3. Repository Layer
-Repositories communicate directly with SQLite through SQL queries.
-
-- **ProductRepository (product_repository.c)**  
-  CRUD operations for products.  
-  Reads/writes to `product.db`.
-
-- **ShopRepository (shop_repository.c)**  
-  CRUD operations for shops.  
-  Reads/writes to `shop.db`.
-
-### 4. Data Models
-Structs that correspond exactly to SQLite tables.
-
-- **Product Model (product.h)**  
-  Matches table in `product.db`.
-
-- **Shop Model (shop.h)**  
-  Matches table in `shop.db`.
-
-### 5. External Library
-- **SQLite3 Library**  
-  Provides the database engine.  
-  Used by both repositories to execute SQL queries.
-
-### 6. Database Files
-- **product.db** — stores product records  
-- **shop.db** — stores shop records  
-
-Both are physical components of the system.
-
-### 7. Documentation
-- GitHub Wiki  
-- UML diagrams  
-- Lab report  
+- Application — точка входа  
+- Services — бизнес‑логика  
+- Repositories — доступ к данным  
+- SQLite — инфраструктурный уровень  
 
 ---
 
-## Component Relationships
+## Интерфейсы и их роли
 
-- The **Application** calls **ProductService** and **ShopService**.
-- Services depend on their respective repositories.
-- Repositories depend on the **SQLite3 library**.
-- SQLite3 reads/writes to **product.db** and **shop.db**.
-- Data models are shared between services and repositories.
-- Documentation describes all components.
+Компоненты взаимодействуют через интерфейсы, что обеспечивает слабую связанность.
+
+Интерфейсы сервисов:
+
+- IProductService — операции над товарами  
+- IShopService — операции над магазинами  
+
+Интерфейсы репозиториев:
+
+- IProductRepository — доступ к данным товаров  
+- IShopRepository — доступ к данным магазинов  
+
+Инфраструктурные интерфейсы:
+
+- ISQLite — API SQLite‑библиотеки  
+- IDatabaseConnection — подключение к файлам БД  
+
+Обозначения UML:
+
+- кружок — требуемый интерфейс (required)  
+- полукруг — предоставляемый интерфейс (provided)  
 
 ---
 
-## Diagram
-<img width="501" height="576" alt="Снимок экрана 2026-04-16 в 15 06 37" src="https://github.com/user-attachments/assets/b515d46e-5ddf-4814-8361-6d7a09264caf" />
+## Порты и делегирование интерфейсов
 
+Для соответствия UML 2.5 используются порты — точки взаимодействия на границе компонента.
+
+- Порт на компоненте Product&Shop — вход внешнего интерфейса.
+- Порт на внутреннем компоненте — реализация интерфейса.
+
+Пример делегирования:
+
+```
+IProductService → порт Product&Shop → порт ProductService → реализация в ProductService
+```
+
+Такой механизм позволяет отделить внешний контракт системы от внутренней реализации.
 
 ---
 
-## Summary
+## Взаимодействие компонентов
 
-The component diagram provides a structural overview of the system, showing how:
+Application вызывает сервисы через интерфейсы IProductService и IShopService.  
+Сервисы используют репозитории через интерфейсы IProductRepository и IShopRepository.  
+Репозитории обращаются к SQLite через интерфейс ISQLite.  
+SQLite работает с файлами product.db и shop.db.  
+Модели данных используются сервисами и репозиториями.  
 
-- business logic (services),
-- data access (repositories),
-- data models (structs),
-- external libraries (SQLite),
-- and physical database files (`product.db`, `shop.db`)
+Связи между SQLite и базами данных оформлены как зависимости (dependency), поскольку библиотека использует файлы, но не владеет ими.
 
-work together to form the complete application.  
-It is essential for understanding the modular architecture and for maintaining or extending the project.
+---
+
+## Внешние зависимости
+
+SQLite Library — внешний компонент, обеспечивающий выполнение SQL‑запросов.  
+product.db и shop.db — физические файлы баз данных, содержащие данные системы.
+
+---
