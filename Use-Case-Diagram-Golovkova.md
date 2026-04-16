@@ -1,80 +1,149 @@
-# Use Case Diagram
+# Диаграмма вариантов использования (Use Case Diagram). 
 
-## Description of the Use Case Diagram
 
-The Use Case Diagram describes how different actors interact with the **“Products and Shops Database”** system.  
-It illustrates:
+Диаграмма вариантов использования описывает взаимодействие акторов с системой **«База данных товаров и магазинов»**.  
+Она отражает функциональные возможности системы, роли пользователей и связи между основными сценариями, включая обязательные (`include`) и расширяющие (`extend`) зависимости.
 
-- the functions provided by the system;
-- which roles (User, Manager, Customer, System) access these functions;
-- mandatory sub‑scenarios (`include`);
-- extending scenarios (`extend`);
-- the structure of CRUD operations and analytical queries.
+<img src="https://github.com/user-attachments/assets/6e3572fc-bbb5-47a5-8f1e-91245d9a9d6b" alt="use-case">
+---
 
-This diagram represents the high‑level functional requirements of the system.
+## Акторы
+
+В системе участвуют следующие акторы:
+
+- **Пользователь** — выполняет базовые операции: вход, регистрация, просмотр данных.  
+- **Менеджер** — управляет товарами и магазинами, выполняет CRUD‑операции и изменение структуры таблиц.  
+- **Покупатель** — просматривает товары и получает информацию по магазинам.  
+- **Система** — внутренний актор, выполняющий автоматические проверки и обработку данных.
 
 ---
 
-<img src="https://github.com/user-attachments/assets/6e3572fc-bbb5-47a5-8f1e-91245d9a9d6b" alt="use-case">
+## Основные варианты использования
 
-# Use Case Scenario  
-## Use Case: View Product List
+### 1. Войти в систему  
+Актор: Пользователь  
+Сценарий позволяет получить доступ к функционалу системы.  
+Связь: `extend` → «Зарегистрироваться»
 
-This scenario follows the structure from *Exercise 3.3. Writing Use Case Descriptions*.
+### 2. Зарегистрироваться  
+Актор: Пользователь  
+Расширяющий сценарий, вызываемый при отсутствии учётной записи.
 
+---
 
-## Brief Description
-This use case describes how the user retrieves the list of products stored in the system, including related analytical queries.
+### 3. Посмотреть список товаров  
+Актор: Пользователь  
+Основной сценарий просмотра данных о товарах.  
+Связи:  
+- `include` → «Чтение данных о товарах»  
+- `extend` → «Получение товаров по магазину»
 
+---
 
-## Scope
-The system as a “black box”.
+### 4. Чтение данных о товарах  
+Актор: Система  
+Подсценарий, включающий аналитические запросы:  
+- `include` → «Товары с ценой > 10 BYN»  
+- `include` → «Вывод MIN/MAX цены»  
+- `include` → «Вывод количества товаров 2022 года»
 
+---
 
-## Level
-Subfunction (“fish level”).
+### 5. Чтение данных о магазинах  
+Актор: Пользователь  
+Расширяет сценарий «Посмотреть список товаров».  
+Связь: `extend`
 
+---
 
-# Main Flow of Events
+## CRUD‑операции с товарами (Менеджер)
 
-1. **User** selects the “View Product List” function.  
-2. **System** initiates the subflow “Read Product Data”.  
-3. **System** retrieves product data from the database.  
-4. **System** displays the product list to the user.
+### 6. CRUD операции с товарами  
+Актор: Менеджер  
+Включает:  
+- `include` → «Добавить товар»  
+- `include` → «Изменить товар»  
+- `include` → «Удалить товар»  
+- `include` → «Проверка корректности» (Система)
 
-*(The last step represents successful completion of the main flow.)*
+### 6.1 Добавить товар  
+Связь: `include` → «Проверка корректности»
 
+### 6.2 Изменить товар  
+Связь: `include` → «Проверка корректности»
 
-# Subflows
+### 6.3 Удалить товар  
+Связь: `precedes` → «Изменить товар»
 
-### 2A. Read Product Data
-1. **System** sends a query to the database to retrieve product information.  
-2. **System** includes the following subqueries:  
-   - *Products with price > 10 BYN* — include  
-   - *Display MIN/MAX price* — include  
-   - *Count products manufactured in 2022* — include  
-3. **System** returns the collected data to the main flow.
+### 6.4 Проверка корректности  
+Актор: Система  
+Автоматическая проверка данных.
 
+---
 
-# Alternative Flows
+## CRUD‑операции с магазинами (Менеджер)
 
-### 2B. Data Retrieval Error
-1. **System** detects that product data is unavailable or corrupted.  
-2. **System** notifies the user about the error.  
-3. The use case ends unsuccessfully.
+### 7. CRUD операции с магазинами  
+Актор: Менеджер  
+Включает:  
+- `include` → «Добавить магазин»  
+- `include` → «Изменить магазин»  
+- `include` → «Удалить магазин»
 
+### 7.1 Добавить магазин  
+Связь: `include` → «Проверка корректности»
 
-## Preconditions
-None.
+### 7.2 Изменить магазин  
+Связь: `include` → «Проверка корректности»
 
-## Postconditions
+### 7.3 Удалить магазин  
+Связь: `include` → «Проверка корректности»
 
-### Success Guarantees
-If the use case completes successfully, the system displays a correct and complete list of products.
+---
 
-### Minimal Guarantees
-In all cases, the system guarantees that:
+## Изменение структуры базы данных (Менеджер)
 
-- no incorrect or corrupted data will be displayed;  
-- access to product viewing will not be granted if data cannot be retrieved;  
-- stored data will not be modified.
+### 8. Изменение таблиц  
+Актор: Менеджер  
+Включает:  
+- `include` → «Добавить поля»  
+- `include` → «Переименовать таблицу»  
+- `include` → «Удалить таблицу»
+
+### 8.1 Добавить поля  
+Расширение структуры таблицы.
+
+### 8.2 Переименовать таблицу  
+Связь: `include` → «Проверка корректности»
+
+### 8.3 Удалить таблицу  
+Связь: `include` → «Проверка корректности»
+
+---
+
+## Дополнительные аналитические сценарии
+
+### 9. Товары с ценой > 10 BYN  
+Подсценарий аналитики, вызываемый системой.
+
+### 10. Вывод MIN/MAX цены  
+Подсценарий аналитики.
+
+### 11. Вывод количества товаров 2022 года  
+Подсценарий аналитики.
+
+### 12. Получение товаров по магазину  
+Актор: Покупатель  
+Связь: `extend` → «Посмотреть список товаров»
+
+---
+
+## Итог
+
+Диаграмма вариантов использования отражает:
+
+- роли пользователей и их доступ к функциям системы;  
+- структуру CRUD‑операций для товаров и магазинов;  
+- расширяющие и включаемые сценарии;  
+- аналитические запросы, выполняемые системой;  
+- операции по изменению структуры базы данных.
