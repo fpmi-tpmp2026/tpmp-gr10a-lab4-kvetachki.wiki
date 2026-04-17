@@ -1,27 +1,27 @@
-# Laboratory Work 4 — Documentation Wiki
+# Лабораторная работа №4 — Документационная Wiki
 
-This Wiki contains all materials required for Laboratory Work №4 in the course  
-“Technologies of Programming for Mobile Applications”.
+Данная Wiki содержит все материалы, необходимые для выполнения Лабораторной работы №4 по дисциплине  
+«Технологии программирования мобильных приложений».
 
-The documentation is divided into two main parts:
+Документация разделена на две основные части:
 
-1. **Individual Assignment (UML Specification)**  
-   Each student develops a UML specification based on Task 2 from Laboratory Work №3.
+1. **Индивидуальное задание (UML‑спецификация)**  
+   Каждый студент разрабатывает UML‑спецификацию на основе задания №2 из Лабораторной работы №3.
 
-2. **Team Assignment (Console Application + Project Management)**  
-   Includes UML diagrams, database schema, CI/CD configuration, and Git workflow documentation.
+2. **Командное задание (консольное приложение + управление проектом)**  
+   Включает UML‑диаграммы, схему базы данных, конфигурацию CI/CD и документацию по Git‑workflow.
 
 ---
 
-## Source Code Repository
+## Репозиторий с исходным кодом
 
-The implementation of the console application is stored in the second repository:
+Реализация консольного приложения находится во втором репозитории:
 
 [kvetachki-code](https://github.com/tatttti/kvetachki-code.git)
 
 ---
 
-## Individual Assignment
+## Индивидуальное задание
 
 ### Tanya Golovkova  
 [Golovkova-Assignment-1](./Golovkova-Assignment-1)
@@ -31,21 +31,23 @@ The implementation of the console application is stored in the second repository
 
 ---
 
-## Team Project Documentation
+## Документация командного проекта
 
-### UML Diagrams  
+### Глоссарий  
+Термины предметной области и их определения:  
+[Глоссарий](./Glossary)
+
+### UML‑диаграммы  
 [Team-Project-UML](./Team-Project-UML)
 
-### Database Schema  
+### Схема базы данных  
 [Database-Schema](./Database-Schema)
 
-### CI/CD Documentation  
-[CI-CD-Documentation](./CI-CD-Documentation)
 
-### Git Workflow  
-[Git-Workflow](./Git-Workflow)
+### 🔧 Дополнительная спецификация  
+Нефункциональные требования: надёжность, удобство использования, производительность, сопровождаемость, безопасность:  
+[Дополнительная-спецификация](./Дополнительная-спецификация)
 
----
-
-## Notes
-All diagrams, descriptions, and supporting materials are organized into separate pages for clarity and consistency.
+### 🎤 Презентация проекта  
+Ссылка на презентацию, включающую распределение задач, требования, архитектуру, БД, Git‑workflow и CI/CD:  
+[Презентация-проекта](https://canva.link/agg45t6y3i1862f)
