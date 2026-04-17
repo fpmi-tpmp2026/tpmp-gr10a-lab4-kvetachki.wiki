@@ -256,45 +256,56 @@ This diagram reflects the full structure of the project and the relationships be
 
 ---
 
-# Deployment Diagram — Description
-<img alt="Диаграмма размещения 2 drawio" src="https://github.com/user-attachments/assets/8ec7b9fd-c49f-43f2-9eb7-6a41d07151ac">
+# Deployment Diagram 
+<img width="1109" height="783" alt="Снимок экрана 2026-04-17 в 09 39 06" src="https://github.com/user-attachments/assets/8a20f6e3-a974-40f0-871a-4365344934e8" />
 
 
-The deployment diagram shows the physical allocation of the **Flower Greenhouse** system components across three devices: the user machine, the application server, and the database server. 
-It reflects how executable files, source code, and SQL scripts are deployed and how the nodes communicate.
+Диаграмма размещения отражает физическое распределение компонентов системы Flower Greenhouse System между различными вычислительными узлами, участвующими в процессе разработки, автоматизированного тестирования и эксплуатации приложения. Каждый узел выполняет собственную роль и содержит определённые артефакты, необходимые для работы системы.
 
-### UserPC (device)
-- **Execution environment:** Console  
-- **Artifact:** `greenhouse_app.exe`  
-- The user runs the console application, which sends commands to the application server.
+### Рабочая станция разработчика (Developer Workstation)
+На рабочей станции выполняются операции разработки и локальной сборки:
+- исходный код и заголовочные файлы проекта;
+- Makefile и инструменты сборки (gcc, make);
+- утилиты анализа покрытия (lcov, genhtml);
+- локальная база данных greenhouse.db для тестирования;
+- исполняемый файл flower_greenhouse, собранный локально;
+- система контроля версий (.git/).
+Этот узел является отправной точкой для всех изменений, которые затем передаются на GitHub.
 
-### AppServer (device)
-- **Execution environment:** AppRuntime  
-- **Artifacts:**  
-  - `src/*.c` — source files  
-  - `includes/*.h` — header files  
-  - `build/*.o` — object files  
-  - `Makefile` — build script  
-- The server executes business logic: order processing, pricing rules, and reporting.
+### GitHub Server
+GitHub используется как центральная платформа хранения и управления проектом:
+- репозиторий kvetachki-code с исходным кодом;
+- документация в Wiki;
+- конфигурация CI/CD (ci.yml).
+GitHub инициирует запуск автоматических процессов при каждом push.
 
-### DBServer (device)
-- **Execution environment:** SQL Engine  
-- **Artifacts:**  
-  - `tables.sql` — database schema  
-  - `functions.sql` — stored functions for validation, price checks, and order calculations  
+### GitHub Runner
+GitHub Runner выполняет автоматизированные задачи CI/CD:
+- сборка приложения;
+- запуск модульных тестов;
+- генерация отчётов покрытия;
+- использование тестовой базы greenhouse.db.
+Результатом работы Runner являются артефакты, готовые к развёртыванию на сервере.
 
-### Communication
-- **UserPC → AppServer:** `stdin/stdout`  
-  The console application communicates with the server through standard input/output.
+### Production Server
+На сервере эксплуатации размещается рабочая версия приложения:
+- исполняемый файл flower_greenhouse;
+- рабочая база данных greenhouse.db.
+Сервер получает обновления из CI/CD и обеспечивает выполнение бизнес‑логики системы.
 
-- **AppServer → DBServer:** `SQL`  
-  The application server sends SQL queries to the database.
+### Client Machine
+Клиентская машина предоставляет пользователю интерфейс взаимодействия:
+- запуск приложения через терминал или локальное подключение;
+- выполнение операций менеджера или покупателя.
+Связь с сервером осуществляется по SSH или локально.
 
-### Deployment Relations
-- Console **deploys** → `greenhouse_app.exe`  
-- AppRuntime **deploys** → source files, headers, object files, Makefile  
-- SQL Engine **deploys** → SQL scripts
+### Взаимодействие узлов
+- Разработчик передаёт изменения на GitHub по HTTPS/SSH.
+- GitHub вызывает GitHub Runner через API для выполнения CI/CD.
+- Runner передаёт собранные артефакты на Production Server через SCP/rsync/FTP.
+- Клиент взаимодействует с сервером через терминал, используя SSH или локальный доступ.
 
+Диаграмма размещения демонстрирует полный цикл работы системы: от локальной разработки до автоматизированного развёртывания и взаимодействия конечного пользователя с приложением.
 
 ---
 
